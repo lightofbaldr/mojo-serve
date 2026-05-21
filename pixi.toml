@@ -1,0 +1,16 @@
+[workspace]
+authors = ["Adam Kruger <adam@revelry-inc.com>", "Light of Baldr LLC"]
+channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
+name = "mojo-serve"
+description = "A tiny pure-Mojo static-file HTTP server with a Flask/FastAPI-inspired routing core. `serve .` style, single binary, no runtime dependencies."
+platforms = ["linux-aarch64", "linux-64"]
+version = "0.1.0"
+license = "Apache-2.0"
+
+[tasks]
+build = "mojo build src/serve.mojo -o build/serve"
+run = "build/serve"
+
+[dependencies]
+mojo = ">=1.0.0b1"
+max = ">=26.2"
